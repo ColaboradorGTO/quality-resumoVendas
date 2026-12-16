@@ -1,0 +1,112 @@
+/* Cards de resumo responsivos (vendas, contingência e integrações) */
+
+.resumo-cards-grid > [class*="col-"] {
+  display: flex;
+  margin-bottom: 1rem;
+}
+
+.resumo-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+  min-width: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  color: #fff;
+}
+
+.resumo-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  position: relative;
+  z-index: 1;
+}
+
+.resumo-card__titulo {
+  margin: 0;
+  min-width: 0;
+  font-weight: 500;
+  line-height: 1.25;
+  font-size: clamp(0.95rem, 0.8rem + 0.5vw, 1.35rem);
+  overflow-wrap: anywhere;
+}
+
+.resumo-card__percentual {
+  margin: 0;
+  font-weight: 600;
+  white-space: nowrap;
+  font-size: clamp(0.9rem, 0.8rem + 0.4vw, 1.25rem);
+}
+
+.resumo-card__rotulo {
+  flex-shrink: 0;
+  font-weight: 600;
+  line-height: 1;
+  opacity: 0.75;
+  white-space: nowrap;
+  font-size: clamp(1.1rem, 0.7rem + 1.6vw, 2.5rem);
+}
+
+.resumo-card__valor {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.1;
+  font-size: clamp(1.6rem, 1rem + 2.4vw, 3.25rem);
+  overflow-wrap: anywhere;
+}
+
+.resumo-card__rodape {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  margin: auto 0 0;
+  font-size: clamp(0.8rem, 0.75rem + 0.25vw, 1rem);
+}
+
+.resumo-card__rodape-valor {
+  font-weight: 500;
+  line-height: 1.1;
+  font-size: clamp(1.25rem, 0.9rem + 1.4vw, 2.25rem);
+}
+
+.resumo-card__icone {
+  position: absolute;
+  right: -0.25rem;
+  bottom: -0.25rem;
+  width: clamp(48px, 7vw, 100px);
+  height: clamp(48px, 7vw, 100px);
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+/* Cabeçalho das páginas de dashboard */
+.resumo-dashboard-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 1rem;
+}
+
+.resumo-dashboard-header h1 {
+  margin: 0;
+  min-width: 0;
+  font-size: clamp(1.15rem, 0.9rem + 1vw, 1.75rem);
+}
+
+.resumo-secao-titulo {
+  margin: 0.5rem 0 0.75rem;
+  font-weight: 600;
+  font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.2rem);
+}

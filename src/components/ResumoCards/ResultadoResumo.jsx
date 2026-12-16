@@ -170,6 +170,7 @@ export const ResultadoResumo = ({
     <Fragment>
       <div className="row">
 
+        
         <div className="col-sm-6 col-lg-4 col-xl-6 col-xl-6" >
           {cardVendas && (
             <div
@@ -182,9 +183,9 @@ export const ResultadoResumo = ({
                   <h3 className="fw-500 m-0"> {textoMesVendas} </h3>
                   <h4 style={{ margin: '0px' }}> {porcentoVendas} </h4>
                 </div>
-                <h2 className="display-3 d-inline-block l-h-n m-0 fw-500 m-0">
+                <p className="display-3 d-inline-block m-0 fw-500 m">
                   {valorVendas}
-                </h2>
+                </p>
 
 
               </div>
@@ -460,7 +461,7 @@ export const ResultadoResumo = ({
           )}
         </div>
 
-        <div className="col-sm-4 col-lg-4 col-xl-6 col-xl-6 p-3" >
+        <div className="col-sm-6 col-lg-4 col-xl-6 col-xl-6 p-3" >
           {cardVendasContigencia && (
             <div
               className=" bg-primary-300 rounded overflow-hidden position-relative text-white mb-g"
@@ -500,7 +501,7 @@ export const ResultadoResumo = ({
           )}
         </div>
 
-        <div className="col-sm-4 col-lg-4 col-xl-6 col-xl-6 p-3" >
+        <div className="col-sm-6 col-lg-4 col-xl-6 col-xl-6 p-3" >
           {cardVendasContigenciaDia && (
             <div
               className=" bg-primary-300 rounded overflow-hidden position-relative text-white mb-g"

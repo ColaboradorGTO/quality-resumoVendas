@@ -1,4 +1,4 @@
-import React, { Fragment, Suspense, lazy, useState } from "react"
+import React, { Fragment, Suspense, lazy, useEffect, useState } from "react"
 import { SidebarProvider } from "../components/Sidebar/SidebarContext";
 import { HeaderMain } from "../components/Header";
 import { MenuButton } from "../components/Buttons/menuButton";
@@ -9,9 +9,24 @@ const ActionVendasContigencia = lazy(() => import("../components/ComparativoVend
 const ActionResumoVendas = lazy(() => import("../components/ResumoVendasGerencial/Components/ResumoGeral/actionResumoVendas").then(module => ({ default: module.ActionResumoVendas })));
 const ActionResumoIntegracoesEnviadas = lazy(() => import("../components/ActionIntegracaoesEnviadasMindset/ResumoGeral/actionResumoIntegracaosEnviadas").then(module => ({ default: module.ActionResumoIntegracoesEnviadas })));
 
+// Telas que se alternam automaticamente enquanto o usuário não escolhe nada na sidebar
+const TELAS_ALTERNANCIA = ["vendas", "contingencia"];
+const INTERVALO_ALTERNANCIA = 30000; // 30 segundos
+
 export const DashBoardResumoVendas = ({ }) => {
   const [componentToShow, setComponentToShow] = useState("");
-  const [actionVisivel, setActionVisivel] = useState(true);
+  const [telaAutomatica, setTelaAutomatica] = useState(0);
+
+  // Alternância automática: só roda enquanto nenhuma tela foi escolhida na sidebar
+  useEffect(() => {
+    if (componentToShow) return;
+
+    const intervalId = setInterval(() => {
+      setTelaAutomatica((atual) => (atual + 1) % TELAS_ALTERNANCIA.length);
+    }, INTERVALO_ALTERNANCIA);
+
+    return () => clearInterval(intervalId);
+  }, [componentToShow]);
 
 
   let component = null;
@@ -26,9 +41,9 @@ export const DashBoardResumoVendas = ({ }) => {
     case "/integracoesEnviadasMindset":
       component = <ActionResumoIntegracoesEnviadas />;
       break;
+    default:
       component = null;
       break;
-    default:
   }
 
   const handleShowComponent = (componentName) => {
@@ -46,7 +61,7 @@ export const DashBoardResumoVendas = ({ }) => {
               handleShowComponent={handleShowComponent}
             />
             <div className="page-content-wrapper">
-              {/* <HeaderMain optionsModulosPage={optionsModulosPage} /> */}
+              <HeaderMain  />
 
               <main id="js-page-content" role="main" className="page-content">
                 <div className="row">
@@ -55,11 +70,13 @@ export const DashBoardResumoVendas = ({ }) => {
                       <div className="panel-container show">
                         <div className="panel-content">
                           <Suspense fallback={<div>Loading...</div>}>
-                            {/*    {!componentToShow && (
-                              <ActionResumoVendas />
-                            )} */}
+                      
 
-                            {actionVisivel && !componentToShow && (<ActionResumoVendas />)}
+                            {!componentToShow && (
+                              TELAS_ALTERNANCIA[telaAutomatica] === "vendas"
+                                ? <ActionResumoVendas />
+                                : <ActionVendasContigencia />
+                            )}
 
                             {componentToShow && component}
 
@@ -80,30 +97,6 @@ export const DashBoardResumoVendas = ({ }) => {
         </div>
       </SidebarProvider>
 
-
-      {/*    <SidebarProvider>
-             <div className="page-wrapper">
-        <div className="page-inner">
-          <div className="page-content-wrapper">
-            <main id="js-page-content" role="main" className="page-content">
-              <div className="row">
-                <div className="col-xl-12">
-                  <div id="panel-1" className="panel">
-                    <div className="panel-container show">
-                      <div className="panel-content">
-                        <Suspense fallback={<div>Loading...</div>}>
-                          <ActionResumoVendas />
-                        </Suspense>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </main>
-          </div>
-        </div>
-      </div> 
-      </SidebarProvider> */}
     </Fragment>
   )
 }

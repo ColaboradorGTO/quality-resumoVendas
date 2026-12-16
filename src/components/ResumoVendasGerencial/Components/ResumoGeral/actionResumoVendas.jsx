@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useState } from "react"
-import { ResultadoResumo } from "../../../ResumoCards/ResultadoResumo"
+import { CardComparativo } from "../../../ResumoCards/CardComparativo"
 import { formatMoeda } from "../../../../utils/formatMoeda"
 import { toFloat } from "../../../../utils/toFloat"
 import { FaCashRegister, FaRegLightbulb, FaRegMoneyBillAlt } from "react-icons/fa"
@@ -276,11 +276,85 @@ export const ActionResumoVendas = () => {
     return formatarPorcentagem(percentual)
   }
 
+  const loja = dadosTotalLoja[0]
+  const lojaAnoAnterior = dadosTotalLojaAnoAnterior[0]
+  const lojaHora = dadosTotalLojaHora[0]
+  const lojaHoraAnoAnterior = dadosTotalLojaHoraAnoAnterior[0]
+  const totalMes = dadosTotalMesAtual[0]?.VALORTOTALMES
+  const totalMesAnoAnterior = dadosTotalMesAtualAnoAnterior[0]?.VALORTOTALMESANOANTERIOR
+
+  const cardsVendas = [
+    {
+      titulo: `Venda Total Mês - ${dataAno}`,
+      percentual: calcularPercentual(totalMes, totalMesAnoAnterior),
+      valor: formatMoeda(toFloat(totalMes)),
+      valorAnterior: `${formatMoeda(toFloat(totalMesAnoAnterior))} Venda Total Mês - ${dataAnoAnterior}`,
+      Icon: FaRegMoneyBillAlt,
+      cor: "bg-info-300",
+      corAnterior: "text-warning",
+    },
+    {
+      titulo: `Dinheiro Cartão - POS - Convênio`,
+      percentual: calcularPercentual(loja?.totalVendaDiaAtual, lojaAnoAnterior?.totalVendaDiaAtualAnoPassado),
+      valor: formatMoeda(toFloat(loja?.totalVendaDiaAtual)),
+      valorAnterior: `${formatMoeda(toFloat(lojaAnoAnterior?.totalVendaDiaAtualAnoPassado))} Dinheiro Cartão - POS - Convênio - ${dataAnoAnterior}`,
+      cor: "bg-info-300",
+      corAnterior: "text-warning",
+    },
+    {
+      titulo: `POS Hoje - ${dataAno}`,
+      percentual: calcularPercentual(lojaHora?.VALORTOTALPOS, lojaAnoAnterior?.VALORTOTALPOS),
+      valor: formatMoeda(toFloat(lojaHora?.VALORTOTALPOS)),
+      valorAnterior: `${formatMoeda(toFloat(lojaAnoAnterior?.VALORTOTALPOS))} POS - ${dataAnoAnterior}`,
+      Icon: MdOutlinePayment,
+      cor: "bg-warning-600",
+    },
+    {
+      titulo: `Cartão Hoje`,
+      percentual: calcularPercentual(lojaHora?.VALORTOTALCARTAO, lojaHoraAnoAnterior?.VALORTOTALCARTAO),
+      valor: formatMoeda(toFloat(lojaHora?.VALORTOTALCARTAO)),
+      valorAnterior: `${formatMoeda(toFloat(lojaHoraAnoAnterior?.VALORTOTALCARTAO))} Cartão - ${dataAnoAnterior}`,
+      Icon: BsGem,
+      cor: "bg-warning-600",
+    },
+    {
+      titulo: `Dinheiro Hoje - ${dataAno}`,
+      percentual: calcularPercentual(lojaHora?.VALORTOTALDINHEIRO, lojaHoraAnoAnterior?.VALORTOTALDINHEIRO),
+      valor: formatMoeda(toFloat(lojaHora?.VALORTOTALDINHEIRO)),
+      valorAnterior: `${formatMoeda(toFloat(lojaHoraAnoAnterior?.VALORTOTALDINHEIRO))} Dinheiro - ${dataAnoAnterior}`,
+      Icon: FaCashRegister,
+      cor: "bg-success-500",
+    },
+    {
+      titulo: `Convênio Hoje`,
+      percentual: calcularPercentual(lojaHora?.VALORTOTALCONVENIO, lojaHoraAnoAnterior?.VALORTOTALCONVENIO),
+      valor: formatMoeda(toFloat(lojaHora?.VALORTOTALCONVENIO)),
+      valorAnterior: `${formatMoeda(toFloat(lojaHoraAnoAnterior?.VALORTOTALCONVENIO))} Convênio - ${dataAnoAnterior}`,
+      Icon: FaRegLightbulb,
+      cor: "bg-success-500",
+    },
+    {
+      titulo: `Fatura Hoje`,
+      percentual: calcularPercentual(lojaHora?.VALORTOTALFATURA, lojaHoraAnoAnterior?.VALORTOTALFATURA),
+      valor: formatMoeda(toFloat(lojaHora?.VALORTOTALFATURA)),
+      valorAnterior: `${formatMoeda(toFloat(lojaHoraAnoAnterior?.VALORTOTALFATURA))} Fatura - ${dataAnoAnterior}`,
+      Icon: FaRegLightbulb,
+      cor: "bg-primary-500",
+    },
+    {
+      titulo: `Credsystem - Hoje`,
+      percentual: calcularPercentual(lojaHora?.VALORTOTALCREDSYSTEM, lojaHoraAnoAnterior?.VALORTOTALCREDSYSTEM),
+      valor: formatMoeda(toFloat(lojaHora?.VALORTOTALCREDSYSTEM)),
+      valorAnterior: `${formatMoeda(toFloat(lojaHoraAnoAnterior?.VALORTOTALCREDSYSTEM))} Credsystem - ${dataAnoAnterior}`,
+      Icon: FaRegLightbulb,
+      cor: "bg-primary-500",
+    },
+  ]
+
   return (
     <Fragment>
-      <div className="d-flex align-items-center justify-content-between m-3">
-
-        <h1 className="m-0">
+      <div className="resumo-dashboard-header">
+        <h1>
           {`GTO Dashboard Vendas do Dia ${devolverDiaSemana()} ${dataFormatada(dataPesquisa)}`}
         </h1>
 
@@ -307,79 +381,24 @@ export const ActionResumoVendas = () => {
 
       </div>
 
-      <ResultadoResumo
-        cardVendas={true}
-        textoMesVendas={`Venda Total Mês - ${dataAno}`}
-        porcentoVendas={calcularPercentual(dadosTotalMesAtual[0]?.VALORTOTALMES, dadosTotalMesAtualAnoAnterior[0]?.VALORTOTALMESANOANTERIOR)}
-        valorVendas={formatMoeda(toFloat(dadosTotalMesAtual[0]?.VALORTOTALMES))}
-        valorVendasAnterior={`${formatMoeda(toFloat(dadosTotalMesAtualAnoAnterior[0]?.VALORTOTALMESANOANTERIOR))} Venda Total Mês - ${dataAnoAnterior}`}
-        IconVendas={FaRegMoneyBillAlt}
-
-        cardTotal={true}
-        textoMesTotal={`Dinheiro Cartão - POS - Convênio `}
-        porcentoTotal={calcularPercentual(dadosTotalLoja[0]?.totalVendaDiaAtual, dadosTotalLojaAnoAnterior[0]?.totalVendaDiaAtualAnoPassado)}
-        valorTotal={formatMoeda(toFloat(dadosTotalLoja[0]?.totalVendaDiaAtual))}
-        valorTotalAnterior={`${formatMoeda(toFloat(dadosTotalLojaAnoAnterior[0]?.totalVendaDiaAtualAnoPassado))} Dinheiro Cartão - POS - Convênio - ${dataAnoAnterior}`}
-
-        cardPos={true}
-        textoMesPos={`POS Hoje - ${dataAno}`}
-        porcentoPos={calcularPercentual(dadosTotalLojaHora[0]?.VALORTOTALPOS, dadosTotalLojaAnoAnterior[0]?.VALORTOTALPOS)}
-        valorPos={formatMoeda(toFloat(dadosTotalLojaHora[0]?.VALORTOTALPOS))}
-        valorPosAnterior={`${formatMoeda(toFloat(dadosTotalLojaAnoAnterior[0]?.VALORTOTALPOS))} POS - ${dataAnoAnterior}`}
-        IconPos={MdOutlinePayment}
-
-        cardCartao={true}
-        textoMesCartao={`Cartão Hoje `}
-        porcentoCartao={calcularPercentual(dadosTotalLojaHora[0]?.VALORTOTALCARTAO, dadosTotalLojaHoraAnoAnterior[0]?.VALORTOTALCARTAO)}
-        valorCartao={formatMoeda(toFloat(dadosTotalLojaHora[0]?.VALORTOTALCARTAO))}
-        valorCartaoAnterior={`${formatMoeda(toFloat(dadosTotalLojaHoraAnoAnterior[0]?.VALORTOTALCARTAO))} Cartão - ${dataAnoAnterior}`}
-        IconCartao={BsGem}
-
-        cardDinheiro={true}
-        textoMesDinheiro={`Dinheiro Hoje - ${dataAno}`}
-        porcentoDinheiro={calcularPercentual(dadosTotalLojaHora[0]?.VALORTOTALDINHEIRO, dadosTotalLojaHoraAnoAnterior[0]?.VALORTOTALDINHEIRO)}
-        valorDinheiro={formatMoeda(toFloat(dadosTotalLojaHora[0]?.VALORTOTALDINHEIRO))}
-        valorDinheiroAnterior={`${formatMoeda(toFloat(dadosTotalLojaHoraAnoAnterior[0]?.VALORTOTALDINHEIRO))} Dinheiro - ${dataAnoAnterior}`}
-        IconDinheiro={FaCashRegister}
-
-        cardConvenio={true}
-        textoMesConvenio={`Convênio Hoje `}
-        porcentoConvenio={calcularPercentual(dadosTotalLojaHora[0]?.VALORTOTALCONVENIO, dadosTotalLojaHoraAnoAnterior[0]?.VALORTOTALCONVENIO)}
-        valorConvenio={formatMoeda(toFloat(dadosTotalLojaHora[0]?.VALORTOTALCONVENIO))}
-        valorConvenioAnterior={`${formatMoeda(toFloat(dadosTotalLojaHoraAnoAnterior[0]?.VALORTOTALCONVENIO))} Convênio - ${dataAnoAnterior}`}
-        IconConvenio={FaRegLightbulb}
-
-        cardFatura={true}
-        textoMesFatura={`Fatura Hoje `}
-        porcentoFatura={calcularPercentual(dadosTotalLojaHora[0]?.VALORTOTALFATURA, dadosTotalLojaHoraAnoAnterior[0]?.VALORTOTALFATURA)}
-        valorFatura={formatMoeda(toFloat(dadosTotalLojaHora[0]?.VALORTOTALFATURA))}
-        valorFaturaAnterior={`${formatMoeda(toFloat(dadosTotalLojaHoraAnoAnterior[0]?.VALORTOTALFATURA))} Fatura - ${dataAnoAnterior}`}
-        IconFatura={FaRegLightbulb}
-
-        cardCredsystem={true}
-        textoMesCredsystem={`Credsystem - Hoje `}
-        porcentoCredsystem={calcularPercentual(dadosTotalLojaHora[0]?.VALORTOTALCREDSYSTEM, dadosTotalLojaHoraAnoAnterior[0]?.VALORTOTALCREDSYSTEM)}
-        valorCredsystem={formatMoeda(toFloat(dadosTotalLojaHora[0]?.VALORTOTALCREDSYSTEM))}
-        valorCredsystemAnterior={`${formatMoeda(toFloat(dadosTotalLojaHoraAnoAnterior[0]?.VALORTOTALCREDSYSTEM))} Credsystem - ${dataAnoAnterior}`}
-        IconCredsystem={FaRegLightbulb}
-
-        iconSize={100}
-        iconColor="white"
-      />
+      <div className="row resumo-cards-grid">
+        {cardsVendas.map((card) => (
+          <div key={card.titulo} className="col-12 col-md-6">
+            <CardComparativo {...card} />
+          </div>
+        ))}
+      </div>
 
       <div className="row">
-        <div className="col-sm-6 col-md-6 col-lg-4 col-xl-4">
-
+        <div className="col-12 col-md-6 col-lg-4">
           <ActionListaVendasTesoura dadosTotalTesoura={dadosTotalTesoura} />
         </div>
 
-        <div className="col-sm-6 col-md-6 col-lg-4 col-xl-4">
-
+        <div className="col-12 col-md-6 col-lg-4">
           <ActionListaVendasMagazine dadosTotalMagazine={dadosTotalMagazine} />
         </div>
 
-        <div className="col-sm-6 col-md-6 col-lg-4 col-xl-4">
-
+        <div className="col-12 col-md-6 col-lg-4">
           <ActionListaVendasFreecenter dadosTotalFreecenter={dadosTotalFreecenter} />
         </div>
       </div>

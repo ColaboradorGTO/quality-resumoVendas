@@ -5,7 +5,7 @@ import { ButtonType } from "../../Buttons/ButtonType";
 import { getDataAtual, getDataAtualMesAnoAnterior, getDataDiaMesAnoAnterior, getDataPrimeiroDiaMes, getHoraAtual, mesAno, mesAnoAnterior } from "../../../utils/dataAtual"
 import { useQuery } from "react-query"
 import { get } from "../../../api/funcRequest"
-import { ResultadoResumo } from "../../ResumoCards/ResultadoResumo"
+import { CardIndicador } from "../../ResumoCards/CardIndicador"
 import { dataFormatada } from "../../../utils/dataFormatada"
 import { ActionListaVendasContigenciaDetalhe } from "./actionListaVendasContigencia"
 import Swal from 'sweetalert2';
@@ -156,11 +156,18 @@ export const ActionVendasContigencia = () => {
   const totalContigenciasMes = vendasContigenciaMes.reduce((acc, item) => acc + Number(item.QTDTOTALVENDAS), 0)
   const totalContigenciasDia = vendasContigenciaDia.reduce((acc, item) => acc + Number(item.QTDTOTALVENDAS), 0)
 
+  const textoHoje = `${devolverDiaSemana()} (${dataFormatada(dataPesquisa)})`
+  const qtdPorUF = (lista, uf) => Number(lista?.find(item => item.UF === uf)?.QTDTOTALVENDAS ?? 0)
+  const cardsPorUF = [
+    { uf: 'DF', cor: 'bg-info-300' },
+    { uf: 'GO', cor: 'bg-success-300' },
+    { uf: 'MG', cor: 'bg-warning-300' },
+  ]
+
   return (
     <Fragment>
-      <div className="d-flex align-items-center justify-content-between m-3">
-
-        <h1 className="m-0">
+      <div className="resumo-dashboard-header">
+        <h1>
           {`GTO Dashboard Vendas em Contingência ${devolverDiaSemana()} ${dataFormatada(dataPesquisa)}`}
         </h1>
 
@@ -186,54 +193,43 @@ export const ActionVendasContigencia = () => {
         </div>
 
       </div>
-      <ResultadoResumo
+      <div className="mx-3">
+        <h2 className="resumo-secao-titulo">Geral</h2>
+        <div className="row resumo-cards-grid">
+          <div className="col-12 col-md-6">
+            <CardIndicador
+              titulo={`Total Vendas Em Contingência - Mês: ${dataAno}`}
+              valor={toFloat(totalContigenciasMes)}
+              rotulo="Geral"
+              cor="bg-primary-300"
+            />
+          </div>
+          <div className="col-12 col-md-6">
+            <CardIndicador
+              titulo={`Total Vendas Em Contingência - Hoje: ${textoHoje}`}
+              valor={toFloat(totalContigenciasDia)}
+              rotulo="Geral"
+              cor="bg-primary-300"
+            />
+          </div>
+        </div>
 
-        cardVendasContigencia={true}
-        textoMesVendasContigencia={`Total Vendas Em Contingência - Mês: ${dataAno}`}
-        valorVendasContigencia={toFloat(totalContigenciasMes)}
-        textoIcone={"Geral"}
-
-        cardVendasContigenciaDia={true}
-        textoMesVendasContigenciaDia={`Total Vendas Em Contingência - Hoje: ${devolverDiaSemana()} (${dataFormatada(dataPesquisa)})`}
-        valorVendasContigenciaDia={toFloat(totalContigenciasDia)}
-        textoIconeDia={"Geral"}
-
-        cardVendasContigenciaDF={true}
-        textoMesVendasContigenciaDF={`Total Vendas Em Contingência - Hoje: ${devolverDiaSemana()} (${dataFormatada(dataPesquisa)})`}
-        valorVendasContigenciaDF={Number(vendasContigenciaDia?.find(
-          item => item.UF === 'DF'
-        )?.QTDTOTALVENDAS ?? 0)}
-        totalVendasContigenciaAnteriorDF={Number(vendasContigenciaMes?.find(
-          item => item.UF === 'DF'
-        )?.QTDTOTALVENDAS ?? 0)}
-        textoVendasContigenciaAnteriorDF={`Total Vendas Em Contigência - Mês: ${dataAnoAnterior}`}
-        textoIconeDF={"DF"}
-
-        cardVendasContigenciaGO={true}
-        textoMesVendasContigenciaGO={`Total Vendas Em Contingência - Hoje: ${devolverDiaSemana()} (${dataFormatada(dataPesquisa)})`}
-        valorVendasContigenciaGO={Number(vendasContigenciaDia?.find(
-          item => item.UF === 'GO'
-        )?.QTDTOTALVENDAS ?? 0)}
-        totalVendasContigenciaAnteriorGO={Number(vendasContigenciaMes?.find(
-          item => item.UF === 'GO'
-        )?.QTDTOTALVENDAS ?? 0)}
-        textoVendasContigenciaAnteriorGO={`Total Vendas Em Contigência - Mês: ${dataAnoAnterior}`}
-        textoIconeGO={"GO"}
-
-        cardVendasContigenciaMG={true}
-        textoMesVendasContigenciaMG={`Total Vendas Em Contingência - Hoje: ${devolverDiaSemana()} (${dataFormatada(dataPesquisa)})`}
-        valorVendasContigenciaMG={Number(vendasContigenciaDia?.find(
-          item => item.UF === 'MG'
-        )?.QTDTOTALVENDAS ?? 0)}
-        totalVendasContigenciaAnteriorMG={Number(vendasContigenciaMes?.find(
-          item => item.UF === 'MG'
-        )?.QTDTOTALVENDAS ?? 0)}
-        textoVendasContigenciaAnteriorMG={`Total Vendas Em Contigência - Mês: ${dataAnoAnterior}`}
-        textoIconeMG={"MG"}
-
-        iconSize={100}
-        iconColor="white"
-      />
+        <h2 className="resumo-secao-titulo">Por UF</h2>
+        <div className="row resumo-cards-grid">
+          {cardsPorUF.map(({ uf, cor }) => (
+            <div key={uf} className="col-12 col-md-6 col-lg-4">
+              <CardIndicador
+                titulo={`Total Vendas Em Contingência - Hoje: ${textoHoje}`}
+                valor={qtdPorUF(vendasContigenciaDia, uf)}
+                subValor={qtdPorUF(vendasContigenciaMes, uf)}
+                subTexto={`Total Vendas Em Contingência - Mês: ${dataAno}`}
+                rotulo={uf}
+                cor={cor}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
 
       <div >
         <ActionListaVendasContigenciaDetalhe

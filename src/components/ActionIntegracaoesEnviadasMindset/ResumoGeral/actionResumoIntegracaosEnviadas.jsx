@@ -5,7 +5,7 @@ import { ButtonType } from "../../Buttons/ButtonType";
 import { getDataAtual, getDataAtualMesAnoAnterior, getDataDiaMesAnoAnterior, getDataPrimeiroDiaMes, getHoraAtual, mesAno, mesAnoAnterior } from "../../../utils/dataAtual"
 import { useQuery } from "react-query"
 import { get } from "../../../api/funcRequest"
-import { ResultadoResumo } from "../../ResumoCards/ResultadoResumo"
+import { CardIndicador } from "../../ResumoCards/CardIndicador"
 import { dataFormatada } from "../../../utils/dataFormatada"
 import Swal from 'sweetalert2';
 import { IoIosSettings, IoMdRefresh } from "react-icons/io"
@@ -149,11 +149,21 @@ export const ActionResumoIntegracoesEnviadas = () => {
     return dias[new Date().getDay()];
   }
 
+  const textoHoje = `${devolverDiaSemana()} (${dataFormatada(dataPesquisa)})`
+  const qtdPorTipo = (nomeApi, campo) => Number(totaisIntegracoesTipo?.find(item => item.NOMEAPI === nomeApi)?.[campo] ?? 0)
+  const cardsPorTipo = [
+    { api: 'Location', rotulo: 'Location', cor: 'bg-primary-300' },
+    { api: 'Metric', rotulo: 'Metric', cor: 'bg-info-300' },
+    { api: 'OpenOrder', rotulo: 'OpenOrder', cor: 'bg-success-300' },
+    { api: 'Product', rotulo: 'Product', cor: 'bg-warning-300' },
+    { api: 'ProductPrice', rotulo: 'ProductPrice', cor: 'bg-danger-300' },
+    { api: 'Supplier', rotulo: 'Supplier', cor: 'bg-primary-300' },
+  ]
+
   return (
     <Fragment>
-      <div className="d-flex align-items-center justify-content-between m-3">
-
-        <h1 className="m-0">
+      <div className="resumo-dashboard-header">
+        <h1>
           {`GTO Dashboard Integrações Enviadas Para o Mindset ${devolverDiaSemana()} ${dataFormatada(dataPesquisa)}`}
         </h1>
 
@@ -179,88 +189,43 @@ export const ActionResumoIntegracoesEnviadas = () => {
         </div>
 
       </div>
-      <ResultadoResumo
+      <div className="mx-3">
+        <h2 className="resumo-secao-titulo">Geral</h2>
+        <div className="row resumo-cards-grid">
+          <div className="col-12 col-md-6">
+            <CardIndicador
+              titulo={`Total Integrações - Mês: ${dataAno}`}
+              valor={formatarNumero(totaisGeraisIntegracoes[0]?.QTDTOTALMES ?? 0)}
+              rotulo="Geral"
+              cor="bg-primary-300"
+            />
+          </div>
+          <div className="col-12 col-md-6">
+            <CardIndicador
+              titulo={`Total Integrações - Hoje: ${textoHoje}`}
+              valor={formatarNumero(totaisGeraisIntegracoes[0]?.QTDTOTALDIA ?? 0)}
+              rotulo="Geral"
+              cor="bg-primary-300"
+            />
+          </div>
+        </div>
 
-        cardVendasContigencia={true}
-        textoMesVendasContigencia={`Total Integrações - Mês: ${dataAno}`}
-        valorVendasContigencia={formatarNumero(totaisGeraisIntegracoes[0]?.QTDTOTALMES)}
-        textoIcone={"Geral"}
-
-        cardVendasContigenciaDia={true}
-        textoMesVendasContigenciaDia={`Total Integrações - Hoje: ${devolverDiaSemana()} (${dataFormatada(dataPesquisa)})`}
-        valorVendasContigenciaDia={formatarNumero(totaisGeraisIntegracoes[0]?.QTDTOTALDIA)}
-        textoIconeDia={"Geral"}
-
-        cardTotalIntegracaoLocation={true}
-        textoTotalIntegracaoLocation={`Total Integrações - Hoje: ${devolverDiaSemana()} (${dataFormatada(dataPesquisa)})`}
-        valorTotalIntegracaoLocation={formatarNumero(Number(totaisIntegracoesTipo?.find(
-          item => item.NOMEAPI === 'Location'
-        )?.QTDTOTALDIA ?? 0))}
-        totalIntegracaoLocation={formatarNumero(Number(totaisIntegracoesTipo?.find(
-          item => item.NOMEAPI === 'Location'
-        )?.QTDTOTALMES ?? 0))}
-        textoSmallTotalIntegracaoLocation={`Total Integrações - Mês: ${dataAno}`}
-        textoIconeTotalIntegracaoLocation={"Location"}
-
-        cardTotalIntegracaoMetric={true}
-        textoTotalIntegracaoMetric={`Total Integrações - Hoje: ${devolverDiaSemana()} (${dataFormatada(dataPesquisa)})`}
-        valorTotalIntegracaoMetric={formatarNumero(Number(totaisIntegracoesTipo?.find(
-          item => item.NOMEAPI === 'Metric'
-        )?.QTDTOTALDIA ?? 0))}
-        totalIntegracaoMetric={formatarNumero(Number(totaisIntegracoesTipo?.find(
-          item => item.NOMEAPI === 'Metric'
-        )?.QTDTOTALMES ?? 0))}
-        textoSmallTotalIntegracaoMetric={`Total Integrações - Mês: ${dataAno}`}
-        textoIconeTotalIntegracaoMetric={"Metric"}
-
-        cardTotalOpenOrder={true}
-        textoTotalOpenOrder={`Total Integrações - Hoje: ${devolverDiaSemana()} (${dataFormatada(dataPesquisa)})`}
-        valorTotalOpenOrder={formatarNumero(Number(totaisIntegracoesTipo?.find(
-          item => item.NOMEAPI === 'OpenOrder'
-        )?.QTDTOTALDIA ?? 0))}
-        totalOpenOrder={formatarNumero(Number(totaisIntegracoesTipo?.find(
-          item => item.NOMEAPI === 'OpenOrder'
-        )?.QTDTOTALMES ?? 0))}
-        textoSmallTotalOpenOrder={`Total Integrações - Mês: ${dataAno}`}
-        textoIconeTotalOpenOrder={"openOrder"}
-
-        cardTotalIntegracaoProduct={true}
-        textoTotalIntegracaoProduct={`Total Integrações - Hoje: ${devolverDiaSemana()} (${dataFormatada(dataPesquisa)})`}
-        valorTotalIntegracaoProduct={formatarNumero(Number(totaisIntegracoesTipo?.find(
-          item => item.NOMEAPI === 'Product'
-        )?.QTDTOTALDIA ?? 0))}
-        totalIntegracaoProduct={formatarNumero(Number(totaisIntegracoesTipo?.find(
-          item => item.NOMEAPI === 'Product'
-        )?.QTDTOTALMES ?? 0))}
-        textoSmallTotalIntegracaoProduct={`Total Vendas Em Contigência - Mês: ${dataAnoAnterior}`}
-        textoIconeTotalIntegracaoProduct={"Product"}
-
-        cardTotalIntegracaoProductPrice={true}
-        textoTotalIntegracaoProductPrice={`Total Integrações - Hoje: ${devolverDiaSemana()} (${dataFormatada(dataPesquisa)})`}
-        valorTotalIntegracaoProductPrice={formatarNumero(Number(totaisIntegracoesTipo?.find(
-          item => item.NOMEAPI === 'ProductPrice'
-        )?.QTDTOTALDIA ?? 0))}
-        totalIntegracaoProductPrice={formatarNumero(Number(totaisIntegracoesTipo?.find(
-          item => item.NOMEAPI === 'ProductPrice'
-        )?.QTDTOTALMES ?? 0))}
-        textoSmallTotalIntegracaoProductPrice={`Total Integrações - Mês: ${dataAnoAnterior}`}
-        textoIconeTotalIntegracaoProductPrice={"ProductPrice"}
-
-        cardTotalIntegracaoSupplier={true}
-        textoTotalIntegracaoSupplier={`Total Integrações - Hoje: ${devolverDiaSemana()} (${dataFormatada(dataPesquisa)})`}
-        valorTotalIntegracaoSupplier={formatarNumero(Number(totaisIntegracoesTipo?.find(
-          item => item.NOMEAPI === 'Supplier'
-        )?.QTDTOTALDIA ?? 0))}
-        totalIntegracaoSupplier={formatarNumero(Number(totaisIntegracoesTipo?.find(
-          item => item.NOMEAPI === 'Supplier'
-        )?.QTDTOTALMES ?? 0))}
-        textoSmallTotalIntegracaoSupplier={`Total Integrações - Mês: ${dataAnoAnterior}`}
-        textoIconeIntegracaoSupplier={"Supplier"}
-
-
-        iconSize={100}
-        iconColor="white"
-      />
+        <h2 className="resumo-secao-titulo">Por tipo de integração</h2>
+        <div className="row resumo-cards-grid">
+          {cardsPorTipo.map(({ api, rotulo, cor }) => (
+            <div key={api} className="col-12 col-md-6 col-lg-4">
+              <CardIndicador
+                titulo={`Total Integrações - Hoje: ${textoHoje}`}
+                valor={formatarNumero(qtdPorTipo(api, 'QTDTOTALDIA'))}
+                subValor={formatarNumero(qtdPorTipo(api, 'QTDTOTALMES'))}
+                subTexto={`Total Integrações - Mês: ${dataAno}`}
+                rotulo={rotulo}
+                cor={cor}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
 
       <div >
         <ActionListaIntegracaoes

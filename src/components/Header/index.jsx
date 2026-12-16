@@ -94,13 +94,13 @@ export const HeaderMain = ({ optionsModulosPage }) => {
     }
   };
 
-  const modulosDisponiveis = optionsModulosPage[0]?.modulos || [];
+  // const modulosDisponiveis = optionsModulosPage[0]?.modulos || [];
   
-  const menuItems = modulosDisponiveis?.map((modulo) => ({
-    label: modulo.NOME, 
-    icon: modulo.src,
-    command: () => selecioneModulos(modulo.DSMODULO), 
-  }));
+  // const menuItems = modulosDisponiveis?.map((modulo) => ({
+  //   label: modulo.NOME, 
+  //   icon: modulo.src,
+  //   command: () => selecioneModulos(modulo.DSMODULO), 
+  // }));
 
   const toggleColorScheme = (value) => {
     setChecked(value);
@@ -129,8 +129,8 @@ export const HeaderMain = ({ optionsModulosPage }) => {
             onChange={(e) => toggleColorScheme(e.value)} 
             style={{ marginRight: '1rem' }} 
           /> */}
-          <Menu model={menuItems} popup ref={menuLeft} />
-          <Button 
+          {/* <Menu model={menuItems} popup ref={menuLeft} /> */}
+          {/* <Button 
             label="Módulos" 
             icon={<FaAngleDown size={20} />}
             onClick={(event) => menuLeft.current.toggle(event)} 
@@ -144,7 +144,7 @@ export const HeaderMain = ({ optionsModulosPage }) => {
               height: '3rem',
             }}
             className="p-3 surface-0 shadow-2"
-          />
+          /> */}
         </div>
 
 
@@ -161,7 +161,7 @@ export const HeaderMain = ({ optionsModulosPage }) => {
                   </span>
                   <div className="info-card-text">
                     <div className="fs-lg text-truncate text-truncate-lg">
-                      {usuarioLogado?.NOFUNCIONARIO}
+                      
                     </div>
                     <span className="text-truncate text-truncate-md opacity-80">suporte@gto.softquality.com.br</span>
                   </div>
