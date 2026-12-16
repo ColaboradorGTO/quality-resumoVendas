@@ -1,8 +1,6 @@
 import React, { Fragment, useEffect, useState } from "react"
-import { formatarMoeda, formatMoeda } from "../../../utils/formatMoeda"
-import { toFloat } from "../../../utils/toFloat"
 import { ButtonType } from "../../Buttons/ButtonType";
-import { getDataAtual, getDataAtualMesAnoAnterior, getDataDiaMesAnoAnterior, getDataPrimeiroDiaMes, getHoraAtual, mesAno, mesAnoAnterior } from "../../../utils/dataAtual"
+import { getDataAtual, getDataPrimeiroDiaMes, getHoraAtual, mesAno } from "../../../utils/dataAtual"
 import { useQuery } from "react-query"
 import { get } from "../../../api/funcRequest"
 import { CardIndicador } from "../../ResumoCards/CardIndicador"
@@ -14,14 +12,10 @@ import { ActionListaIntegracaoes } from "./actionListaIntegracoes";
 export const ActionResumoIntegracoesEnviadas = () => {
   const [dataPesquisa, setDataPesquisa] = useState('')
   const [dataAno, setDataAno] = useState('')
-  const [dataAnoAnterior, setDataAnoAnterior] = useState('')
-  const [dataPesquisaAnoAnterior, setDataPesquisaAnoAnterior] = useState('')
   const [dataPesquisaInicio, setDataPesquisaInicio] = useState('')
   const [dataPesquisaFim, setDataPesquisaFim] = useState('')
   const [dataPrimeiroDia, setDataPrimeiroDia] = useState('')
-  const [dataAtualDoAnoPassado, setDataAtualDoAnoPassado] = useState('')
   const [tempoAtualizacao, setTempoAtualizacao] = useState(60000);
-  const [diaSemana, setDiaSemana] = useState('')
   const [hora, setHora] = useState('');
 
   useEffect(() => {
