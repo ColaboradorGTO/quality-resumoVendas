@@ -27,6 +27,21 @@
   z-index: 1;
 }
 
+/* Rótulo em cima, título embaixo (CardIndicador) */
+.resumo-card__header--empilhado {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.resumo-card__header--empilhado .resumo-card__rotulo {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  width: 100%;
+}
+
 .resumo-card__titulo {
   margin: 0;
   min-width: 0;

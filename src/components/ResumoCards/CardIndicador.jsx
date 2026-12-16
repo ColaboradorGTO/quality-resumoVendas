@@ -17,9 +17,9 @@ export const CardIndicador = ({
 
   return (
     <div className={`resumo-card ${cor}`}>
-      <div className="resumo-card__header">
-        <h5 className="resumo-card__titulo">{titulo}</h5>
+      <div className="resumo-card__header resumo-card__header--empilhado">
         {rotulo && <span className="resumo-card__rotulo">{rotulo}</span>}
+        <h5 className="resumo-card__titulo">{titulo}</h5>
       </div>
 
       <p className="resumo-card__valor">{valor}</p>
