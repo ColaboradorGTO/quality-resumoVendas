@@ -11,7 +11,7 @@ const ActionResumoIntegracoesEnviadas = lazy(() => import("../components/ActionI
 
 // Telas que se alternam automaticamente enquanto o usuário não escolhe nada na sidebar
 const TELAS_ALTERNANCIA = ["vendas", "contingencia"];
-const INTERVALO_ALTERNANCIA = 30000; // 30 segundos
+const INTERVALO_ALTERNANCIA = 15000; // 15 segundos
 
 export const DashBoardResumoVendas = ({ }) => {
   const [componentToShow, setComponentToShow] = useState("");
