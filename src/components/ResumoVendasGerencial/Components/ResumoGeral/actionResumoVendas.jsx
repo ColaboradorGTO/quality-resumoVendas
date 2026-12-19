@@ -188,41 +188,41 @@ export const ActionResumoVendas = () => {
   const { data: dadosTotalTesoura = [],
     error: errorTotalTesoura,
     isLoading: isLoadingTotalTesoura, refetch: refetchTesoura } = useQuery(
-      ['vendas-total-to', tempoAtualizacao],
+      ['vendas-total-to', dataPesquisa, tempoAtualizacao],
       async () => {
         const response = await get(`/vendas-total-to?dataPesquisa=${dataPesquisa}&idGrupo=1`);
 
         return response.data;
       },
       {
-        enabled: true, staleTime: 0, refetchInterval: tempoAtualizacao, refetchIntervalInBackground: true
+        enabled: Boolean(dataPesquisa), staleTime: 0, refetchInterval: tempoAtualizacao, refetchIntervalInBackground: true
       }
     );
 
   const { data: dadosTotalFreecenter = [],
     error: errorTotalFreecenter,
     isLoading: isLoadingTotalFreecenter, refetch: refetchFreecenter } = useQuery(
-      ['vendas-total-freecenter', tempoAtualizacao],
+      ['vendas-total-freecenter', dataPesquisaFreecenter, tempoAtualizacao],
       async () => {
         const response = await get(`/vendas-total-freecenter?dataPesquisaFreecenter=${dataPesquisaFreecenter}`);
 
         return response.data;
       },
       {
-        enabled: true, staleTime: 0, refetchInterval: tempoAtualizacao, refetchIntervalInBackground: true
+        enabled: Boolean(dataPesquisaFreecenter), staleTime: 0, refetchInterval: tempoAtualizacao, refetchIntervalInBackground: true
       }
     );
 
   const { data: dadosTotalMagazine = [], error: errorTotalMagazine,
     isLoading: isLoadingTotalMagazine, refetch: refetchMagazine } = useQuery(
-      ['vendas-total-magazine', tempoAtualizacao],
+      ['vendas-total-magazine', dataPesquisaMagazine, tempoAtualizacao],
       async () => {
         const response = await get(`/vendas-total-magazine?dataPesquisaMagazine=${dataPesquisaMagazine}`);
 
         return response.data;
       },
       {
-        enabled: true, staleTime: 0, refetchInterval: tempoAtualizacao, refetchIntervalInBackground: true
+        enabled: Boolean(dataPesquisaMagazine), staleTime: 0, refetchInterval: tempoAtualizacao, refetchIntervalInBackground: true
       }
     );
 
